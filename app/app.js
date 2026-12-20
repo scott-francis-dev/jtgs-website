@@ -12,11 +12,11 @@
 (() => {
   'use strict';
 
-  // The R2 bucket the app plays from. `?audioBase=` points it elsewhere for
+  // The R2 bucket the recordings are served from, on its own domain. `?audioBase=` points it elsewhere for
   // testing, as JTGS_AUDIO_BASE does for the app (an address that doesn't
   // answer shows the device-voice fallback).
   const AUDIO_BASE = new URLSearchParams(location.search).get('audioBase')
-    || 'https://pub-2632bcaa97454ccab1a134bacb12a264.r2.dev/';
+    || 'https://jtgsaudio.451.info/';
   const STUDY_URL = '../data/study.json';
   const IMG_BASE = '../infographics/';
   const SPLASH_MS = 6000;
