@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Just the Good Stuff — a Bible study for nerds, geeks and skeptics</title>
+<meta name="description" content="A nontraditional Bible study about Jesus's theology and philosophy, with history, science and the questions you were told not to ask. Listen or read, section by section.">
+<meta name="theme-color" content="#B8862B">
+<link rel="icon" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Just the Good Stuff">
+<meta property="og:description" content="A Bible study for nerds, geeks and skeptics.">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-top: #D4A24E;
+    --gold-mid: #B8862B;
+    --gold-bot: #8B6914;
+    --brown: #3E2A0E;
+    --cream: #F2DFB3;
+    --cream-soft: #F5E6C8;
+    --paper: #F3F0EB;
+    --ink: #1F2230;
+    --rust: #A8472A;
+    --teal: #2C5E63;
+    --sans: "Avenir Next", "Avenir", "Nunito Sans", system-ui, sans-serif;
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 72px 24px 96px;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--gold-top), var(--gold-mid) 50%, var(--gold-bot));
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.22));
+    pointer-events: none;
+  }
+  .hero__bg {
+    position: absolute; inset: -5%;
+    background: inherit;
+    animation: kenburns 3.5s ease-out both;
+    z-index: 0;
+  }
+  @keyframes kenburns { from { transform: scale(1.05); } to { transform: scale(1); } }
+  .hero__inner { position: relative; z-index: 1; max-width: 760px; }
+
+  .logo {
+    width: 132px; height: 132px;
+    border-radius: 30px;
+    box-shadow: 0 18px 40px rgba(62,42,14,.45), 0 0 0 1px rgba(255,255,255,.35) inset;
+    display: block;
+    margin: 0 auto 32px;
+    animation: rise .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 68px);
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 14px rgba(62,42,14,.35);
+    animation: fade 1s ease-in both .15s;
+  }
+  .tagline {
+    font-size: clamp(18px, 2.4vw, 22px);
+    color: rgba(255,255,255,.9);
+    margin: 0 auto 10px;
+    animation: fade .8s ease-in both .6s;
+  }
+  .pitch {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.6vw, 25px);
+    color: var(--cream-soft);
+    margin: 18px auto 44px;
+    max-width: 560px;
+    animation: fade .8s ease-in both .9s;
+  }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  /* ---------- The two graphic links ---------- */
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    animation: rise .8s cubic-bezier(.2,.8,.2,1) both 1.1s;
+  }
+  .badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 250px;
+    height: 72px;
+    padding: 0 26px 0 20px;
+    border-radius: 18px;
+    text-decoration: none;
+    text-align: left;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .badge svg { flex: none; }
+  .badge small {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    opacity: .8;
+  }
+  .badge strong {
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .badge--store {
+    background: #111;
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(0,0,0,.3);
+    cursor: default;
+  }
+  .badge--store .soon {
+    position: absolute;
+    top: -11px; right: -10px;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.25);
+    transform: rotate(6deg);
+  }
+  .badge--web {
+    background: #fff;
+    color: var(--brown);
+    box-shadow: 0 10px 26px rgba(62,42,14,.35);
+  }
+  .badge--web:hover, .badge--web:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(62,42,14,.45);
+  }
+  .badge--web:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .badge--web .play {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--gold-top), var(--gold-bot));
+    display: grid; place-items: center;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    left: 50%; bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    animation: fade .8s ease-in both 2s;
+  }
+  .scroll-hint svg { animation: bob 1.4s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(6px); } }
+
+  /* ---------- Sections below the fold ---------- */
+  section { padding: 96px 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.05;
+    margin: 0 0 18px;
+  }
+  .lede {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #4a4d5a;
+    max-width: 680px;
+  }
+
+  .believers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .believer {
+    background: #ECE8E3;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .believer b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--teal);
+  }
+  .believer span { color: #4a4d5a; }
+
+  .phones {
+    background: linear-gradient(180deg, var(--gold-top), var(--gold-bot));
+    color: #fff;
+    overflow: hidden;
+  }
+  .phones h2 { color: #fff; }
+  .phones .eyebrow { color: var(--cream); }
+  .phones .lede { color: var(--cream-soft); }
+  .shots {
+    display: flex;
+    gap: 22px;
+    margin-top: 44px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px 4px 28px;
+    scrollbar-width: none;
+  }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots img {
+    flex: none;
+    width: 240px;
+    aspect-ratio: 1320 / 2868;
+    border-radius: 30px;
+    border: 6px solid #1b1b1b;
+    box-shadow: 0 22px 44px rgba(40,25,5,.45);
+    scroll-snap-align: center;
+    background: #1b1b1b;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+  }
+  .principle {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px 28px 26px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 30px rgba(62,42,14,.06);
+  }
+  .principle .num {
+    font-weight: 800;
+    color: var(--gold-mid);
+    font-size: 14px;
+    letter-spacing: .12em;
+  }
+  .principle h3 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    margin: 6px 0 8px;
+    line-height: 1.1;
+  }
+  .principle p { margin: 0; line-height: 1.6; color: #4a4d5a; }
+
+  .closing {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+  }
+  .closing .eyebrow { color: #E6C77A; }
+  .closing h2 { color: #fff; }
+  .closing .lede { color: #c9cbd4; margin: 0 auto 36px; }
+  .closing .ctas { animation: none; }
+
+  footer {
+    padding: 28px 24px 40px;
+    text-align: center;
+    font-size: 14px;
+    color: #7a7d88;
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  footer a { color: #c9cbd4; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .believers { grid-template-columns: repeat(2, 1fr); }
+    .principles { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .badge { width: 100%; max-width: 330px; }
+    section { padding: 72px 20px; }
+    .shots img { width: 200px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <img class="logo" src="img/icon-512.png" alt="JTGS logo" width="132" height="132">
+    <h1>Just the Good Stuff</h1>
+    <p class="tagline">A Bible study for nerds, geeks and skeptics</p>
+    <p class="pitch">History, science, and all the questions you were told not to ask.</p>
+
+    <div class="ctas">
+      <span class="badge badge--store" role="img" aria-label="App Store: coming soon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/>
+        </svg>
+        <span><small>Coming soon to the</small><strong>App Store</strong></span>
+        <span class="soon">Soon</span>
+      </span>
+
+      <a class="badge badge--web" href="app/index.html">
+        <span class="play" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg>
+        </span>
+        <span><small>Free, in your browser</small><strong>View Online</strong></span>
+      </a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about">
+    What is it?
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <p class="eyebrow">We have all done some thinking about what we are willing to believe</p>
+    <h2>A rippin’ good travelogue through theology, philosophy and history</h2>
+    <p class="lede">
+      This generation is the most spiritual in America, ever, and the least likely to trust religion.
+      Just the Good Stuff is a nontraditional Bible study about what Jesus was actually up to:
+      mainly the Gospels, the years just after his death, and a whole lot of history.
+      Whoever you are, you’re welcome here.
+    </p>
+    <div class="believers">
+      <div class="believer"><b>Devout</b><span>and glad of it</span></div>
+      <div class="believer"><b>Skeptical</b><span>and still in the pew</span></div>
+      <div class="believer"><b>Agnostic</b><span>and honest about it</span></div>
+      <div class="believer"><b>Atheist</b><span>and curious anyway</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="phones">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Listen, or read</p>
+      <h2>69 short sections, each one read aloud over an infographic</h2>
+      <p class="lede">Swipe up for the next one. Switch to Read and take a section as a page. Jump anywhere from the section list.</p>
+    </div>
+    <div class="shots reveal">
+      <img src="img/shot-01-splash.jpg" alt="Splash screen: Just the Good Stuff, Bible truths for skeptics" loading="lazy">
+      <img src="img/shot-02-section-1.jpg" alt="The intro section: a Bible study for nerds, geeks and skeptics" loading="lazy">
+      <img src="img/shot-03-section-1-2-infographic.jpg" alt="Section 1.2 infographic: the Sermon on the Mount" loading="lazy">
+      <img src="img/shot-04-section-1-3-infographic.jpg" alt="Section 1.3 infographic" loading="lazy">
+      <img src="img/shot-05-section-1-4-infographic.jpg" alt="Section 1.4 infographic" loading="lazy">
+      <img src="img/shot-06-sections-list.jpg" alt="The list of sections, grouped by part" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Our principles</p>
+      <h2>The JTGS philosophy</h2>
+    </div>
+    <div class="principles">
+      <div class="principle reveal">
+        <span class="num">01</span>
+        <h3>Just the good stuff</h3>
+        <p>The Gospels and the early acts of the apostles. No Old Testament, no apocalyptic material from the later books of the New Testament. The focus is the teachings.</p>
+      </div>
+      <div class="principle reveal">
+        <span class="num">02</span>
+        <h3>No misogyny</h3>
+        <p>Read the Gospels and it’s plain that Jesus and John the Baptist treated women as equals. So do we. We often refer to God as she, and we either avoid or analyze closely the passages where women are not treated as equals.</p>
+      </div>
+      <div class="principle reveal">
+        <span class="num">03</span>
+        <h3>No magic mumbo jumbo</h3>
+        <p>The Gospel writers spend a fair amount of ink on magic, and churches tend to focus on it. We focus on the theology, the philosophy, and the humanity of these early Christians.</p>
+      </div>
+      <div class="principle reveal">
+        <span class="num">04</span>
+        <h3>Historical context</h3>
+        <p>The Jewish community, the Greeks, the Romans and the Christians are the seedbed of Western society. We dig into the history that makes this moment make sense.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap reveal">
+    <p class="eyebrow">Start with the intro</p>
+    <h2>What was Jesus actually up to?</h2>
+    <p class="lede">The whole study is free to listen to and read right here, while the iPhone and iPad app makes its way to the App Store.</p>
+    <div class="ctas">
+      <span class="badge badge--store" role="img" aria-label="App Store: coming soon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/>
+        </svg>
+        <span><small>Coming soon to the</small><strong>App Store</strong></span>
+        <span class="soon">Soon</span>
+      </span>
+      <a class="badge badge--web" href="app/index.html">
+        <span class="play" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg>
+        </span>
+        <span><small>Free, in your browser</small><strong>View Online</strong></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Just the Good Stuff is a <a href="https://451.info">Project 451</a> app.
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
